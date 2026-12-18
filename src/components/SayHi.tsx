@@ -4,12 +4,20 @@ import { useEffect, useId, useRef, useState } from "react";
 import { contacts, site } from "@/content/site";
 import { ArrowUpRight, ChatBubble, Close, Tick } from "./Icons";
 
-type Variant = "pill" | "icon" | "block";
+type Variant = "pill" | "icon" | "block" | "outline";
 
 // The "Say hi" button and its contact sheet. The sheet is a small non-modal
 // dialog: focus moves into it when it opens, Escape or a click outside closes
 // it, and focus goes back to the button that opened it.
-export function SayHi({ variant = "pill", opens = "down" }: { variant?: Variant; opens?: "down" | "up" }) {
+export function SayHi({
+  variant = "pill",
+  opens = "down",
+  align = "right",
+}: {
+  variant?: Variant;
+  opens?: "down" | "up";
+  align?: "right" | "left";
+}) {
   const [open, setOpen] = useState(false);
   const wrapRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -36,10 +44,12 @@ export function SayHi({ variant = "pill", opens = "down" }: { variant?: Variant;
     pill: "inline-flex h-12 items-center rounded-full bg-paper px-6 text-base font-medium text-ink",
     icon: "grid size-11 place-items-center rounded-full border border-ink-line text-paper",
     block: "flex h-14 w-full items-center justify-between rounded-xl bg-paper px-5 text-lg font-medium text-ink",
+    outline:
+      "flex h-14 w-full items-center justify-between rounded-xl border border-paper/30 px-5 text-[1.0625rem] font-medium text-paper lg:h-[52px] lg:w-auto lg:rounded-full lg:px-6 lg:text-base",
   }[variant];
 
   return (
-    <div ref={wrapRef} className={variant === "block" ? "relative w-full" : "relative"}>
+    <div ref={wrapRef} className={variant === "block" || variant === "outline" ? "relative w-full lg:w-auto" : "relative"}>
       <button
         ref={triggerRef}
         type="button"
@@ -51,7 +61,7 @@ export function SayHi({ variant = "pill", opens = "down" }: { variant?: Variant;
         className={`${trigger} cursor-pointer`}
       >
         {variant !== "icon" && "Say hi"}
-        {variant !== "pill" && <ChatBubble />}
+        {variant !== "pill" && <ChatBubble className={variant === "outline" ? "lg:hidden" : undefined} />}
       </button>
 
       {open && (
@@ -62,7 +72,7 @@ export function SayHi({ variant = "pill", opens = "down" }: { variant?: Variant;
           onKeyDown={(e) => {
             if (e.key === "Escape") close();
           }}
-          className={`settle absolute right-0 z-30 w-[min(360px,calc(100vw-48px))] rounded-xl bg-paper px-6 pt-5 pb-3 text-ink shadow-[0_18px_48px_rgba(0,0,0,.4)] ${
+          className={`settle absolute ${align === "left" ? "left-0" : "right-0"} z-30 w-[min(360px,calc(100vw-48px))] rounded-xl bg-paper px-6 pt-5 pb-3 text-ink shadow-[0_18px_48px_rgba(0,0,0,.4)] ${
             opens === "down" ? "top-full mt-3" : "bottom-full mb-3"
           }`}
         >
