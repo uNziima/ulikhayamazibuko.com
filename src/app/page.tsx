@@ -1,14 +1,20 @@
-import { BuildingNote } from "@/components/BuildingNote";
-import { PageHero } from "@/components/PageHero";
+import { HomeHero } from "@/components/home/HomeHero";
+import { ToolMarquee } from "@/components/home/ToolMarquee";
+import { Ventures } from "@/components/home/Ventures";
+import { WorkPreview } from "@/components/home/WorkPreview";
+import { PaperFlow, RailSection } from "@/components/PaperFlow";
 
 export default function HomePage() {
   return (
     <>
-      <PageHero
-        title="Ulikhaya"
-        intro="Software developer and founder in KwaZulu-Natal. I'm currently in the last year of studying Software Development and shipping products for small businesses and student consumers."
-      />
-      <BuildingNote what="The home page, with the portrait hero, Ventures and the Work preview, arrives in phase 2." />
+      <HomeHero />
+      <PaperFlow>
+        <Ventures />
+        <RailSection id="work" title="Work" last>
+          <ToolMarquee />
+          <WorkPreview />
+        </RailSection>
+      </PaperFlow>
     </>
   );
 }
