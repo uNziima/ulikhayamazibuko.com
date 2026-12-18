@@ -1,0 +1,157 @@
+@import "tailwindcss";
+
+/* Ink and clay. Every colour on the site comes from this list. */
+@theme inline {
+  --color-ink: #16161f;
+  --color-ink-raised: #23222d;
+  --color-ink-line: #3a3946;
+  --color-paper: #f6f3ec;
+  --color-paper-warm: #f0eadd;
+  --color-paper-light: #fbf9f4;
+  --color-clay: #b8461f;
+  --color-clay-light: #e0703f;
+  --color-clay-dark: #9a3a18;
+  --color-slate: #5c5a66;
+  --color-body: #3a3946;
+  --color-sand: #e4dfd3;
+  --color-stone: #c9c3b6;
+  --color-mist: #c9c6d1;
+  --color-haze: #a9a6b3;
+
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-bricolage), var(--font-inter), sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+html {
+  /* Ink behind everything, so the dark top and bottom never show a seam */
+  background: var(--color-ink);
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 1.125rem;
+  line-height: 1.55;
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+}
+
+/* Keyboard focus: Clay on light areas, Clay light on dark areas */
+:focus-visible {
+  outline: 2px solid var(--color-clay);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+.on-ink :focus-visible {
+  outline-color: var(--color-clay-light);
+}
+.on-ink [role="dialog"] :focus-visible {
+  outline-color: var(--color-clay);
+}
+
+/* The paper block: one gradient from ink at the top, through paper, back to ink
+   at the bottom, so sections flow into each other instead of sitting in boxes. */
+.flow {
+  --dawn: 180px;
+  --dusk: 200px;
+  position: relative;
+  padding-block: var(--dawn) var(--dusk);
+  background: linear-gradient(
+    in oklab,
+    var(--color-ink) 0px,
+    var(--color-paper) calc(var(--dawn) - 8px),
+    var(--color-paper) 40%,
+    var(--color-paper-warm) calc(100% - var(--dusk)),
+    var(--color-ink) calc(100% - 8px)
+  );
+}
+@media (min-width: 64rem) {
+  .flow {
+    --dawn: 240px;
+    --dusk: 320px;
+  }
+}
+
+/* The PlayStation-inspired shapes, faded out where the paper meets the ink */
+.pattern {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: url(/images/pattern.webp) 0 0 / 720px 720px repeat;
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    #000 var(--dawn),
+    #000 calc(100% - var(--dusk)),
+    transparent 100%
+  );
+}
+
+/* The UM monogram, drawn as a mask so it takes any colour */
+.um-mark {
+  display: block;
+  width: 44px;
+  height: 32px;
+  background: currentColor;
+  mask: url(/images/um-mark.png) center / contain no-repeat;
+}
+
+/* The portrait fades into the dark background instead of sitting in a box */
+.melt {
+  mask-image: radial-gradient(ellipse 50% 50% at 50% 42%, #000 42%, transparent 100%),
+    linear-gradient(to bottom, #000 55%, transparent 96%);
+  mask-composite: intersect;
+}
+
+.settle {
+  animation: settle 0.2s ease-out both;
+}
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* Scroll-driven extras, only where the browser supports them and the visitor
+   hasn't asked for less motion */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .pattern {
+      animation: drift linear both;
+      animation-timeline: scroll(root);
+    }
+    .rail-fill {
+      transform-origin: top;
+      animation: grow linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+@keyframes drift {
+  to {
+    background-position: 0 -300px;
+  }
+}
+@keyframes grow {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
