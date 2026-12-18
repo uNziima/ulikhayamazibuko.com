@@ -35,7 +35,7 @@ export function PackageChooser() {
           <p className="text-[0.9375rem] text-slate lg:text-base">Three quick questions and I&apos;ll point you to one.</p>
           <div aria-live="polite" className="mt-2 flex flex-col gap-3 lg:mt-auto">
             {fit ? (
-              <div className="settle flex flex-col gap-2 border-l-[3px] border-clay pl-4">
+              <div className="settle flex flex-col gap-2">
                 <p className="font-display text-xl leading-tight font-semibold tracking-[-0.01em] lg:text-[1.375rem]">{fit.pkg.name} fits best</p>
                 <p className="text-[0.9375rem] text-body">{fit.reason}</p>
                 {fit.overBudget && (
