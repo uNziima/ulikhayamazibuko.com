@@ -33,6 +33,9 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   // Don't advertise which framework we run
   poweredByHeader: false,
+  // Images are already sized and compressed as WebP, so Next.js serves them as
+  // they are instead of needing an image service on Cloudflare
+  images: { unoptimized: true },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
