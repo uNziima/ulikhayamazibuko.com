@@ -9,5 +9,32 @@
     "directory": ".open-next/assets",
     "binding": "ASSETS"
   },
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+
+  // Enquiries from the site are saved here (see migrations/)
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "ulikhayamazibuko-enquiries",
+      // Replace with the id printed by `npx wrangler d1 create ulikhayamazibuko-enquiries`
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+
+  // Emails a notification for each enquiry. It may only send to the address
+  // below, so the binding can never be used to email anyone else.
+  "send_email": [
+    {
+      "name": "EMAIL",
+      "allowed_destination_addresses": ["ulikhayamazibuko@gmail.com"]
+    }
+  ],
+
+  // Not secret. TURNSTILE_SECRET_KEY is a secret: set it with
+  // `npx wrangler secret put TURNSTILE_SECRET_KEY`, never here.
+  "vars": {
+    "ENQUIRY_TO": "ulikhayamazibuko@gmail.com",
+    "ENQUIRY_FROM": "enquiries@ulikhayamazibuko.com"
+  }
 }
