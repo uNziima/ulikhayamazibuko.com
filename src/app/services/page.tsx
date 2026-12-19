@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { openGraphFor } from "@/content/site";
 import Link from "next/link";
 import { AskButton } from "@/components/enquiry/AskButton";
 import { ArrowRight, ArrowUpRight } from "@/components/Icons";
@@ -7,12 +8,15 @@ import { PaperFlow, RailSection } from "@/components/PaperFlow";
 import { CarePlans } from "@/components/services/CarePlans";
 import { IncludedIcon } from "@/components/services/IncludedIcon";
 import { PackageChooser } from "@/components/services/PackageChooser";
+import { freelanceJsonLd, jsonLdScript } from "@/lib/structured-data";
 import { addOns, biggerBuilds, formatRand, includedInEveryBuild, process, terms } from "@/content/services";
 
 export const metadata: Metadata = {
   title: "Services",
   description:
     "UM Freelance: website packages from R3,500, care plans from R500 a month, add-ons and custom backend builds for businesses across South Africa.",
+  alternates: { canonical: "/services" },
+  openGraph: openGraphFor("/services"),
 };
 
 // Where the price bars on Bigger builds top out
@@ -21,6 +25,7 @@ const SCALE = Math.max(...biggerBuilds.map((b) => b.price.to));
 export default function ServicesPage() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(freelanceJsonLd())} />
       <PageHero
         title="Services"
         intro="UM Freelance is how I build for businesses. Websites for trades, professional services and growing businesses across South Africa, and the care that keeps them working after launch."

@@ -6,11 +6,13 @@ import { Download } from "@/components/Icons";
 import { PaperFlow, RailSection } from "@/components/PaperFlow";
 import { SayHi } from "@/components/SayHi";
 import { aboutIntro, quickFacts } from "@/content/about";
-import { site } from "@/content/site";
+import { openGraphFor, site } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "About",
   description: "From an admin desk and two years of finance to founding KwaBafundi. Ulikhaya Mazibuko's story, the things he uses and loves, and quick facts.",
+  alternates: { canonical: "/about" },
+  openGraph: openGraphFor("/about"),
 };
 
 export default function AboutPage() {

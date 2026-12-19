@@ -30,6 +30,12 @@ export const socials: Social[] = [
   { label: "TikTok", handle: "@_pharaoh012", href: "https://www.tiktok.com/@_pharaoh012", icon: "tiktok" },
 ];
 
+/** Link-preview settings for a page. Each page needs the full set, because a
+ *  page's openGraph replaces the site-wide one instead of adding to it. */
+export function openGraphFor(path: string) {
+  return { type: "website" as const, locale: "en_ZA", siteName: site.name, url: path };
+}
+
 /** A WhatsApp link that opens a chat with a message already typed. */
 export function whatsappLink(message?: string): string {
   const base = `https://wa.me/${site.whatsappNumber}`;

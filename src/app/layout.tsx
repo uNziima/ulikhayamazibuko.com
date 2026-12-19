@@ -3,7 +3,8 @@ import localFont from "next/font/local";
 import { EnquiryProvider } from "@/components/enquiry/EnquiryProvider";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
-import { site } from "@/content/site";
+import { openGraphFor, site } from "@/content/site";
+import { jsonLdScript, personJsonLd } from "@/lib/structured-data";
 import "./globals.css";
 
 // Fonts are served from this site, not Google, so the page never waits on
@@ -34,7 +35,8 @@ export const metadata: Metadata = {
   title: { default: "Ulikhaya Mazibuko", template: "%s | Ulikhaya Mazibuko" },
   description:
     "Software developer and founder in KwaZulu-Natal. Building KwaBafundi and UM Freelance, and open to software engineering roles.",
-  openGraph: { type: "website", locale: "en_ZA", siteName: site.name },
+  alternates: { canonical: "/" },
+  openGraph: openGraphFor("/"),
   twitter: { card: "summary_large_image", creator: "@UlikhayaM" },
 };
 
@@ -46,6 +48,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en-ZA" className={`${bricolage.variable} ${inter.variable} ${jetbrains.variable}`}>
       <body>
+        <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(personJsonLd())} />
         <a
           href="#main"
           className="absolute -top-20 left-4 z-50 rounded-full bg-ink px-5 py-3 font-medium text-paper no-underline focus:top-4"
