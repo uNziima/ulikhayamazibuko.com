@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { AskButton } from "@/components/enquiry/AskButton";
 import { ArrowRight, ArrowUpRight } from "@/components/Icons";
 import { PageHero } from "@/components/PageHero";
 import { PaperFlow, RailSection } from "@/components/PaperFlow";
@@ -7,7 +8,6 @@ import { CarePlans } from "@/components/services/CarePlans";
 import { IncludedIcon } from "@/components/services/IncludedIcon";
 import { PackageChooser } from "@/components/services/PackageChooser";
 import { addOns, biggerBuilds, formatRand, includedInEveryBuild, process, terms } from "@/content/services";
-import { whatsappLink } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Services",
@@ -90,13 +90,14 @@ export default function ServicesPage() {
               </p>
               <p className="text-[0.9375rem] text-slate">50% deposit upfront. Delivery and revisions are agreed in the quote. Maintenance is optional.</p>
               <div className="mt-2 flex flex-col items-stretch gap-1 lg:items-start">
-                <a
-                  href={whatsappLink("Hi Ulikhaya, I'd like to talk about a system for my business.")}
+                <AskButton
+                  topic="A system for my business"
+                  message="I'd like to talk about a system for my business."
                   className="inline-flex min-h-12 items-center justify-between gap-2.5 rounded-xl bg-ink px-6 font-medium text-paper no-underline hover:bg-ink-raised lg:rounded-full"
                 >
                   Tell me what you need
                   <ArrowUpRight />
-                </a>
+                </AskButton>
                 <Link href="/work" className="inline-flex min-h-11 items-center gap-2 font-medium no-underline hover:text-clay">
                   See how I built KwaBafundi
                   <ArrowRight />

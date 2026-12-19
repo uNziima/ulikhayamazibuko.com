@@ -2,8 +2,8 @@
 
 import { useRef, useState } from "react";
 import { formatRand, packages } from "@/content/services";
-import { whatsappLink } from "@/content/site";
 import { fitQuestions, recommendPackage, type FitAnswers } from "@/lib/package-fit";
+import { AskButton } from "../enquiry/AskButton";
 import { ArrowUpRight } from "../Icons";
 
 const empty: FitAnswers = [null, null, null];
@@ -22,7 +22,6 @@ export function PackageChooser() {
     setAnswers(nextAnswers);
   };
 
-  const ask = (name: string) => whatsappLink(`Hi Ulikhaya, I'm interested in the ${name} package.`);
 
   return (
     <>
@@ -44,10 +43,14 @@ export function PackageChooser() {
                   </p>
                 )}
                 <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
-                  <a href={ask(fit.pkg.name)} className="inline-flex min-h-11 items-center gap-2 font-medium no-underline hover:text-clay">
+                  <AskButton
+                    topic={`${fit.pkg.name} package`}
+                    message={`I'm interested in the ${fit.pkg.name} package.`}
+                    className="inline-flex min-h-11 items-center gap-2 font-medium no-underline hover:text-clay"
+                  >
                     Ask about {fit.pkg.name}
                     <ArrowUpRight />
-                  </a>
+                  </AskButton>
                   <button
                     type="button"
                     onClick={() => {
@@ -124,15 +127,16 @@ export function PackageChooser() {
                   </li>
                 ))}
               </ul>
-              <a
-                href={ask(pkg.name)}
+              <AskButton
+                topic={`${pkg.name} package`}
+                message={`I'm interested in the ${pkg.name} package.`}
                 className={`mt-6 inline-flex min-h-12 items-center justify-between gap-2.5 rounded-xl border px-5 text-base font-medium no-underline ${
                   isFit ? "border-ink bg-ink text-paper hover:bg-ink-raised" : "border-ink text-ink hover:bg-ink hover:text-paper"
                 }`}
               >
                 <span>Ask about {pkg.name}</span>
                 <ArrowUpRight />
-              </a>
+              </AskButton>
             </article>
           );
         })}

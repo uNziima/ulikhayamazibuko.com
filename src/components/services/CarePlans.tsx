@@ -2,7 +2,7 @@
 
 import { useState, type CSSProperties } from "react";
 import { careTerms, careTracks, formatRand, type CareTrack } from "@/content/services";
-import { whatsappLink } from "@/content/site";
+import { AskButton } from "../enquiry/AskButton";
 import { ArrowUpRight, Tick } from "../Icons";
 
 const hours = (minutes: number) => (minutes < 60 ? `${minutes} minutes` : `${minutes / 60} hours`);
@@ -129,8 +129,9 @@ export function CarePlans() {
           </ul>
         </div>
 
-        <a
-          href={whatsappLink(`Hi Ulikhaya, I'd like to ask about the ${name} care plan.`)}
+        <AskButton
+          topic={`${name} care plan`}
+          message={`I'd like to ask about the ${name} care plan.`}
           className="inline-flex min-h-12 items-center justify-between gap-2.5 self-stretch rounded-xl bg-paper px-6 font-medium text-ink no-underline lg:self-start lg:rounded-full"
         >
           <span>
@@ -138,7 +139,7 @@ export function CarePlans() {
             <span className="hidden lg:inline">Ask about {name}</span>
           </span>
           <ArrowUpRight />
-        </a>
+        </AskButton>
       </div>
     </div>
   );

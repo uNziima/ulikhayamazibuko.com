@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import { contacts, site } from "@/content/site";
+import { contacts, site, whatsappLink } from "@/content/site";
+import { useEnquiry } from "./enquiry/EnquiryProvider";
 import { ArrowUpRight, ChatBubble, Close, Tick } from "./Icons";
 
 type Variant = "pill" | "icon" | "block" | "outline";
@@ -19,6 +20,7 @@ export function SayHi({
   align?: "right" | "left";
 }) {
   const [open, setOpen] = useState(false);
+  const openEnquiry = useEnquiry();
   const wrapRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -84,6 +86,18 @@ export function SayHi({
               <Close />
             </button>
           </div>
+          <button
+            type="button"
+            onClick={() => {
+              setOpen(false);
+              triggerRef.current?.focus();
+              openEnquiry({ topic: "General", whatsapp: whatsappLink() });
+            }}
+            className="mt-2 flex min-h-12 w-full cursor-pointer items-center justify-between rounded-xl bg-ink px-4 text-base font-medium text-paper hover:bg-ink-raised"
+          >
+            Send a message
+            <ChatBubble />
+          </button>
           <ul className="mt-2">
             {contacts.map((c) => (
               <li key={c.label} className="border-t border-sand">
