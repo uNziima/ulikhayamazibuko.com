@@ -1,6 +1,6 @@
 # Launching on Cloudflare
 
-A one-time setup that moves ulikhayamazibuko.com from Netlify to Cloudflare. Do the parts in order. The old site stays live on Netlify until Part 7, so nothing breaks while you work.
+A one-time setup that moves the site from Netlify to Cloudflare Workers. The domain is already registered with Cloudflare, so its DNS is already there and there's no nameserver change. Do the parts in order. The old site stays live on Netlify until Part 7, so nothing breaks while you work.
 
 Run every command in Git Bash, **inside the project folder**:
 
@@ -10,7 +10,7 @@ git pull
 npm install
 ```
 
-Time needed: about an hour of your time, plus waiting for DNS (minutes to a day).
+Time needed: about an hour.
 
 ---
 
@@ -18,23 +18,14 @@ Time needed: about an hour of your time, plus waiting for DNS (minutes to a day)
 
 Before changing anything, record the current DNS so nothing gets lost.
 
-- [ ] In Netlify, open **Domains**, then ulikhayamazibuko.com, and screenshot every DNS record.
-- [ ] Look for the record behind **kwabafundi.ulikhayamazibuko.com**. KwaBafundi must keep working after the move.
-- [ ] Look for any **MX** or **TXT** records (email, Google verification). They must come across too.
-- [ ] Note where the domain was **bought**: through Netlify, or another registrar (Domains.co.za, Afrihost, GoDaddy, Namecheap…). The last part of Part 2 depends on it.
+- [ ] In Cloudflare, open ulikhayamazibuko.com, then **DNS > Records**, and screenshot the list.
+- [ ] Find the records for **ulikhayamazibuko.com** (shown as `@`) and **www**. These point at Netlify now. You'll remove them in Part 7, not before.
+- [ ] Find the record for **kwabafundi**. Leave it alone: KwaBafundi must keep working.
+- [ ] Note any **MX** or **TXT** records (email, Google verification). Leave those alone too.
 
-## Part 2. Create the Cloudflare account and add the domain
+## Part 2. Nothing to do
 
-- [ ] Sign up at dash.cloudflare.com (the Free plan is enough).
-- [ ] Choose **Add a domain**, type `ulikhayamazibuko.com`, pick the **Free** plan.
-- [ ] Cloudflare scans and imports your DNS records. Compare them with your Part 1 screenshots and add anything missing, especially the KwaBafundi record.
-- [ ] Delete the imported records for `ulikhayamazibuko.com` and `www` that point at Netlify. The Worker adds its own when it deploys in Part 7.
-- [ ] Cloudflare shows you **two nameservers** (like `name.ns.cloudflare.com`). Change the domain to use them:
-  - **Bought somewhere else:** log in at that registrar, find "Nameservers", replace the current ones with Cloudflare's two.
-  - **Bought through Netlify:** there's no button for this. Post on answers.netlify.com asking them to set the nameservers for ulikhayamazibuko.com to your two Cloudflare ones, and say you're keeping the domain registered with Netlify.
-- [ ] Wait for the email from Cloudflare saying the domain is **active**. Carry on with Parts 3 to 6 meanwhile.
-
-Between the nameserver change and Part 7, the main address may briefly show nothing. If you'd rather avoid even that, do the nameserver change right before Part 7.
+Because you bought the domain on Cloudflare, it's already active there. Skip to Part 3.
 
 ## Part 3. Connect your laptop and create the database
 
@@ -72,7 +63,7 @@ Keep the site key for Part 6.
 
 ## Part 5. Enquiry emails
 
-The form emails `ulikhayamazibuko@gmail.com` from `enquiries@ulikhayamazibuko.com`. This needs the domain active on Cloudflare (end of Part 2).
+The form emails `ulikhayamazibuko@gmail.com` from `enquiries@ulikhayamazibuko.com`. The domain is already on Cloudflare, so this works straight away.
 
 - [ ] In Cloudflare, go to **Compute > Email Service > Email Routing**, open **Destination addresses**, add `ulikhayamazibuko@gmail.com`.
 - [ ] Open the verification email in Gmail and click the link.
@@ -99,11 +90,10 @@ Emails to your own verified address are free on the Free plan.
 
 ## Part 7. Go live
 
-Only once the domain shows **Active** in Cloudflare.
-
 - [ ] On GitHub, open a pull request from `rebuild/next` into `main`. The checks run on it.
-- [ ] When they're green, **merge** it. GitHub creates the enquiries table, builds the site and deploys it to ulikhayamazibuko.com and www.
-- [ ] Watch it under the repo's **Actions** tab. It takes about 5 minutes.
+- [ ] When they're green, **merge** it. In the repo's **Actions** tab, a new run starts with two jobs: the checks first (about 5 minutes), then **Deploy to Cloudflare**.
+- [ ] When **Deploy to Cloudflare** starts, go to Cloudflare, **DNS > Records**, and delete the `@` and `www` records that point at Netlify (from Part 1). Cloudflare won't attach the new site to a name that still points somewhere else. Waiting until now keeps the old site up for as long as possible; it's offline only for the last couple of minutes of the deploy.
+- [ ] When the deploy goes green, the new site is live on ulikhayamazibuko.com and www.
 - [ ] If Part 4's `secret put` failed earlier, run it now.
 
 Always deploy through GitHub, not `npm run deploy` on your laptop: the live Turnstile site key lives in GitHub, and a laptop build would use the test key from `.env.local`.
@@ -121,7 +111,8 @@ Always deploy through GitHub, not `npm run deploy` on your laptop: the live Turn
 ## Part 9. Tidy up Netlify
 
 - [ ] In the Netlify site, **Site configuration > Build & deploy**, **Stop builds**, so pushes to `main` stop building there.
-- [ ] After a week with no problems, delete the Netlify site. If the domain is registered through Netlify, keep the domain itself and its auto-renew on.
+- [ ] In the Netlify site, **Domain management**, remove ulikhayamazibuko.com and www.
+- [ ] After a week with no problems, delete the Netlify site. The domain stays with Cloudflare, so nothing else changes.
 
 ---
 
@@ -130,9 +121,9 @@ Always deploy through GitHub, not `npm run deploy` on your laptop: the live Turn
 | What you see | Likely cause |
 | --- | --- |
 | The deploy fails with an authentication error | The API token is missing the D1 permission or the zone |
-| The deploy says the domain isn't on the account | Part 2 isn't finished: the domain isn't active yet |
+| The deploy says the hostname already has DNS records | The `@` or `www` record from Part 1 is still there: delete it and re-run the job in Actions |
 | The form always says the human check failed | The secret wasn't saved (Part 4), or the site key in GitHub doesn't match it |
 | Messages save but no email arrives | The Gmail address isn't verified, or Email Sending isn't onboarded (Part 5) |
 | Latest commits is missing | GitHub was unreachable or rate-limited; it comes back within the hour |
 
-To go back to the old site at any point, point the nameservers back to Netlify's.
+To go back to the old site at any point, recreate the `@` and `www` records from your Part 1 screenshot. They're also in Netlify under **Domain management**.
