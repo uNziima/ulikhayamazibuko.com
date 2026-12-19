@@ -72,8 +72,6 @@ npx wrangler secret put TURNSTILE_SECRET_KEY
 
 The message form only works once this is set, so do it straight after the deploy. (Cloudflare doesn't accept secrets on the old site, which is files only, so it can't be done earlier.)
 
-**Optional,** for a higher GitHub limit on "Latest commits": create a fine-grained GitHub token with read-only access to public repos, then run `npx wrangler secret put GITHUB_TOKEN`. Without it the section still works; GitHub allows 60 requests an hour and the site makes about 5.
-
 Always deploy through GitHub, not `npm run deploy` on your laptop: the live Turnstile site key lives in GitHub, and a laptop build would use the test key from `.env.local`.
 
 ## Part 7. Check it
@@ -82,7 +80,6 @@ Always deploy through GitHub, not `npm run deploy` on your laptop: the live Turn
 - [ ] www.ulikhayamazibuko.com and /services.html land on the new pages.
 - [ ] kwabafundi.ulikhayamazibuko.com still works.
 - [ ] Send yourself a message from Services. It arrives in Gmail, and this lists it: `npm run enquiries`
-- [ ] Work shows "Latest commits".
 - [ ] Paste the address into WhatsApp: the preview shows your photo and name.
 - [ ] Google Search Console: submit `https://ulikhayamazibuko.com/sitemap.xml`.
 
@@ -95,7 +92,6 @@ Always deploy through GitHub, not `npm run deploy` on your laptop: the live Turn
 | The deploy fails with an authentication error | The API token is missing the D1 permission or the zone |
 | The form always says the human check failed | The secret isn't saved yet (Part 6), or the site key in GitHub doesn't match it |
 | Messages save but no email arrives | The Gmail address isn't verified, or Email Sending isn't onboarded (Part 4) |
-| Latest commits is missing | GitHub was unreachable or rate-limited; it comes back within the hour |
 | "Build failed" emails from Cloudflare keep coming | Part 1 isn't done |
 
 **To go back to the old site:** in Cloudflare, **Workers & Pages > ulikhayamazibuko-com > Deployments**, open the menu on the last version from before the launch and choose **Rollback**. It takes effect in seconds.
