@@ -41,10 +41,10 @@ export default function AboutPage() {
           <Image
             src="/images/ulikhaya.webp"
             alt="Ulikhaya Mazibuko"
-            width={1115}
-            height={1410}
+            width={940}
+            height={1189}
             priority
-            className="melt order-1 mx-auto mt-2 block aspect-[1115/1410] w-[78%] object-cover lg:order-2 lg:mt-10 lg:w-full"
+            className="melt order-1 mx-auto mt-2 block aspect-[940/1189] w-[78%] object-cover lg:order-2 lg:mt-10 lg:w-full"
           />
         </section>
       </div>

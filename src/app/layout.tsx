@@ -25,6 +25,8 @@ const jetbrains = localFont({
   variable: "--font-jetbrains",
   weight: "500",
   display: "swap",
+  // Only a few small labels use it, so it loads when needed, not up front
+  preload: false,
 });
 
 export const metadata: Metadata = {
