@@ -45,6 +45,13 @@ const nextConfig: NextConfig = {
   // shared posts keep working by sending them to the matching new page.
   async redirects() {
     return [
+      // One address for the site: www goes to the main domain, keeping the path.
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.ulikhayamazibuko.com" }],
+        destination: "https://ulikhayamazibuko.com/:path*",
+        permanent: true,
+      },
       { source: "/index.html", destination: "/", permanent: true },
       { source: "/404.html", destination: "/", permanent: true },
       { source: "/about.html", destination: "/about", permanent: true },
