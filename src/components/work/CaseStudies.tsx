@@ -30,7 +30,7 @@ export function CaseStudies() {
   };
 
   return (
-    <section aria-label="Projects" className="relative pb-14 pl-6 lg:pb-32 lg:pl-14">
+    <section aria-label="Projects" className="relative pb-22 pl-6 lg:pb-36 lg:pl-14">
       <span aria-hidden="true" className="absolute top-2.5 -left-1 size-[9px] rounded-full bg-clay lg:top-3" />
 
       <div
