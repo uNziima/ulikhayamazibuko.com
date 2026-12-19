@@ -10,7 +10,7 @@ import { site } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "From an admin desk and a finance degree to founding KwaBafundi. Ulikhaya Mazibuko's story, the things he uses and loves, and quick facts.",
+  description: "From an admin desk and two years of finance to founding KwaBafundi. Ulikhaya Mazibuko's story, the things he uses and loves, and quick facts.",
 };
 
 export default function AboutPage() {

@@ -33,6 +33,7 @@ export const metadata: Metadata = {
   description:
     "Software developer and founder in KwaZulu-Natal. Building KwaBafundi and UM Freelance, and open to software engineering roles.",
   openGraph: { type: "website", locale: "en_ZA", siteName: site.name },
+  twitter: { card: "summary_large_image", creator: "@UlikhayaM" },
 };
 
 export const viewport: Viewport = {
