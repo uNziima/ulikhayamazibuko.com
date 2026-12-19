@@ -11,7 +11,7 @@ const repo = (name: string, pushed: string, extra: Partial<{ fork: boolean; arch
 });
 
 describe("pickRepos", () => {
-  it("keeps the most recently pushed projects and skips forks, archives and non-projects", () => {
+  it("keeps the most recently pushed projects and skips forks, archives, non-projects and Daily Loaf", () => {
     const picked = pickRepos(
       [
         repo("old-project", "2026-01-01T00:00:00Z"),
@@ -20,6 +20,8 @@ describe("pickRepos", () => {
         repo("archived", "2026-12-11T00:00:00Z", { archived: true }),
         repo("newest", "2026-12-15T00:00:00Z"),
         repo("csharp-learning", "2026-12-14T00:00:00Z"),
+        repo("dailyloaf-backend", "2026-12-16T00:00:00Z"),
+        repo("DailyLoaf-web", "2026-12-13T00:00:00Z"),
         repo("middle", "2026-06-01T00:00:00Z"),
       ],
       2,

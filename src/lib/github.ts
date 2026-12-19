@@ -21,6 +21,8 @@ type RepoCommit = { sha: string; html_url: string; commit: { message: string; au
 
 /** Repos that aren't projects: the profile README repo and coursework scratchpads */
 const SKIP = new Set([USER.toLowerCase(), "ulikhaya-m", "csharp-learning"]);
+/** Projects kept off the site on purpose: every Daily Loaf repo */
+const SKIP_PREFIXES = ["dailyloaf"];
 
 async function getJson<T>(path: string, token?: string): Promise<T> {
   const url = API + path;
@@ -46,7 +48,7 @@ async function getJson<T>(path: string, token?: string): Promise<T> {
 /** Picks which repos to show: newest pushes first, no forks, archives or skipped repos. */
 export function pickRepos(repos: Repo[], limit: number): Repo[] {
   return repos
-    .filter((r) => !r.fork && !r.archived && !SKIP.has(r.name.toLowerCase()))
+    .filter((r) => !r.fork && !r.archived && !SKIP.has(r.name.toLowerCase()) && !SKIP_PREFIXES.some((p) => r.name.toLowerCase().startsWith(p)))
     .sort((a, b) => b.pushed_at.localeCompare(a.pushed_at))
     .slice(0, limit);
 }
