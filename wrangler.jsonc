@@ -11,15 +11,9 @@
   },
   "observability": { "enabled": true },
 
-  // Serve the site on the real domain. Needs the domain's DNS on Cloudflare
-  // first (see LAUNCH.md). www redirects to the main address in next.config.ts.
-  "routes": [
-    { "pattern": "ulikhayamazibuko.com", "custom_domain": true },
-    { "pattern": "www.ulikhayamazibuko.com", "custom_domain": true }
-  ],
-  // Local preview only: without this, wrangler sends local requests on as if
-  // they were for the route above, so the site couldn't tell it was local.
-  "dev": { "host": "localhost" },
+  // The live domains (ulikhayamazibuko.com and www) are attached by
+  // `npm run deploy`, not here: routes in this file change how local preview
+  // behaves (it stops compressing and stops seeing itself as local).
 
   // Enquiries from the site are saved here (see migrations/)
   "d1_databases": [
