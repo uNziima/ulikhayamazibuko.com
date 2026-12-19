@@ -27,7 +27,7 @@ export const socials: Social[] = [
   { label: "LinkedIn", handle: "Ulikhaya Mazibuko", href: "https://linkedin.com/in/ulikhaya-mazibuko-43623b261", icon: "linkedin" },
   { label: "GitHub", handle: "uNziima", href: "https://github.com/uNziima", icon: "github" },
   { label: "X", handle: "@UlikhayaM", href: "https://x.com/UlikhayaM", icon: "x" },
-  { label: "TikTok", handle: "@_pharaoh012", href: "https://www.tiktok.com/@_pharaoh012", icon: "tiktok" },
+  { label: "TikTok", handle: "@ulikhaya_m", href: "https://www.tiktok.com/@ulikhaya_m", icon: "tiktok" },
 ];
 
 /** Link-preview settings for a page. Each page needs the full set, because a
