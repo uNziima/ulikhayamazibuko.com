@@ -20,8 +20,7 @@
     {
       "binding": "DB",
       "database_name": "ulikhayamazibuko-enquiries",
-      // Replace with the id printed by `npx wrangler d1 create ulikhayamazibuko-enquiries`
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "9f755a11-416a-474f-8197-40674d2e23ce",
       "migrations_dir": "migrations"
     }
   ],

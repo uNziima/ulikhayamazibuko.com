@@ -25,24 +25,9 @@ Cloudflare is linked straight to the GitHub repo and builds **every branch** wit
 
 This only stops Cloudflare building from GitHub. The live site keeps running.
 
-## Part 2. Connect your laptop and create the database
+## Part 2. The database
 
-```bash
-npx wrangler login
-npx wrangler d1 create ulikhayamazibuko-enquiries
-```
-
-- [ ] `wrangler login` opens the browser. Allow it.
-- [ ] The second command prints a `database_id`. Open `wrangler.jsonc`, replace `00000000-0000-0000-0000-000000000000` with it, save.
-- [ ] Commit it:
-
-```bash
-git add wrangler.jsonc
-git commit -m "chore: point at the live enquiries database"
-git push
-```
-
-The database id isn't a secret; it only works with your Cloudflare login.
+Done: the D1 database `ulikhayamazibuko-enquiries` exists, and its id is in `wrangler.jsonc`. The deploy creates its table.
 
 ## Part 3. Turnstile (the human check on the form)
 
