@@ -8,7 +8,9 @@ const isProd = process.env.NODE_ENV === "production";
 // to hand the page over to React, hence 'unsafe-inline' for scripts.
 const csp = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline'",
+  // Turnstile, the human check on the message form, loads from Cloudflare
+  "script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com",
+  "frame-src https://challenges.cloudflare.com",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self'",
