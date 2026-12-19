@@ -111,7 +111,7 @@ export function CarePlans() {
             {track.coverList.map((item, i) => {
               const on = i < plan.covers;
               return (
-                <li key={item} className={`flex items-center gap-3 py-2 transition-colors ${on ? "text-paper" : "text-[#6E6B78]"}`}>
+                <li key={item} className={`flex items-center gap-3 py-2 transition-colors ${on ? "text-paper" : "text-[#8C8997]"}`}>
                   {on ? (
                     <Tick className="text-clay-light" />
                   ) : (
