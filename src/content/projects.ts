@@ -43,7 +43,7 @@ export type Project = {
   meta: string;
   tools: string[];
   link: { href: string; label: string };
-  visual: { kind: "image"; src: string; alt: string } | { kind: "ffza-diagram" };
+  visual: { kind: "image"; src: string; alt: string } | { kind: "ffza-card" };
   problem: string;
   built: string[];
   decisions: { title: string; detail: string }[];
@@ -93,7 +93,7 @@ export const projects: Project[] = [
     meta: "2026",
     tools: ["Java", "Maven", "Javalin"],
     link: { href: "https://github.com/uNziima/fantasy-football-za-showcase", label: "Showcase on GitHub" },
-    visual: { kind: "ffza-diagram" },
+    visual: { kind: "ffza-card" },
     problem:
       "Fantasy football is huge in South Africa, but nearly all of it is built around the English Premier League. This one is for the PSL, local fans and local data costs.",
     built: [

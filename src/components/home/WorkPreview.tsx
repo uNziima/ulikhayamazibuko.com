@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { projects } from "@/content/projects";
 import { ArrowUpRight } from "../Icons";
-import { FfzaDiagram } from "../FfzaDiagram";
+import { FfzaCard } from "../FfzaCard";
 import { ToolIcons } from "../ToolIcons";
 
 // The Work list on Home. On desktop, pointing at or tabbing to a project
@@ -52,7 +52,7 @@ export function WorkPreview() {
             <Image key={shown.id} src={shown.visual.src} alt="" fill sizes="460px" className="settle object-cover object-top" />
           ) : (
             <div key={shown.id} className="settle absolute inset-0">
-              <FfzaDiagram />
+              <FfzaCard />
             </div>
           )}
         </div>

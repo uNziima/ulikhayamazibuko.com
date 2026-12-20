@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useRef, useState, type KeyboardEvent } from "react";
 import { projects } from "@/content/projects";
 import { ArrowRight, ArrowUpRight } from "../Icons";
-import { FfzaDiagram } from "../FfzaDiagram";
+import { FfzaCard } from "../FfzaCard";
 import { Status } from "../Status";
 import { ToolIcons } from "../ToolIcons";
 
@@ -80,7 +80,7 @@ export function CaseStudies() {
           {p.visual.kind === "image" ? (
             <Image src={p.visual.src} alt="" fill sizes="(min-width: 1024px) 1016px, 100vw" className="object-cover object-top" />
           ) : (
-            <FfzaDiagram large />
+            <FfzaCard large />
           )}
         </div>
 
