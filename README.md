@@ -56,7 +56,6 @@ The message form (opened by every "Ask about" button and by Say hi) posts to `/a
 | `src/lib/package-fit.ts` | The rules behind "Which package fits?" |
 | `src/lib/enquiry.ts` | The message form's rules, shared by browser and server |
 | `src/app/api/enquiries/route.ts` | Saves enquiries and sends the email |
-| `src/lib/github.ts` | "Latest commits" on Work, cached for an hour |
 | `src/lib/structured-data.ts` | What search engines read about the person and UM Freelance |
 | `src/og/` and `opengraph-image.tsx` files | The share preview images, drawn at build time |
 | `migrations/` | The enquiries table, as numbered SQL scripts |

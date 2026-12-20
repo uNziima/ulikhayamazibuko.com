@@ -5,6 +5,4 @@ interface CloudflareEnv {
   TURNSTILE_SECRET_KEY?: string;
   /** Local testing only: skips Turnstile, and is ignored unless the request comes from localhost */
   TURNSTILE_BYPASS?: string;
-  /** Optional read-only GitHub token for the Latest commits feed (raises the rate limit) */
-  GITHUB_TOKEN?: string;
 }

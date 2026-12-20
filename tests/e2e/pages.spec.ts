@@ -15,8 +15,7 @@ for (const path of pages) {
       const errors: string[] = [];
       page.on("pageerror", (e) => errors.push(e.message));
       page.on("console", (m) => {
-        // The Latest commits feed can't always reach GitHub from CI; that's handled
-        if (m.type() === "error" && !m.text().includes("latest commits")) errors.push(m.text());
+        if (m.type() === "error") errors.push(m.text());
       });
       const res = await page.goto(path);
       expect(res?.status()).toBe(200);
